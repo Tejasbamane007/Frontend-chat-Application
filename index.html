@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Chat App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================
+       Username Modal
+  ========================== -->
+  <div id="username-modal" class="modal">
+    <div class="modal-content">
+      <h2>Enter Your Username</h2>
+      <input type="text" id="username-input" placeholder="Choose a username" />
+      <button id="save-username">Continue</button>
+    </div>
+  </div>
+
+  <!-- =========================
+       Main Chat Container
+  ========================== -->
+  <div class="app-container hidden" id="chat-app">
+    
+    <!-- ===== Sidebar (Rooms) ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Rooms</h2>
+        <button id="create-room-btn" title="Create Room">＋</button>
+      </div>
+      <ul id="room-list" class="room-list"></ul>
+      <div class="sidebar-footer">
+        <button id="logout-btn">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ===== Chat Area ===== -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="room-title">
+          <h2 id="current-room-name">Select a Room</h2>
+          <span id="room-members-count"></span>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" title="Toggle Theme">🌙</button>
+        </div>
+      </header>
+
+      <!-- Messages Display -->
+      <div class="messages" id="message-list"></div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="typing-indicator">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <!-- Chat Input -->
+      <footer class="chat-input">
+        <label for="file-input" class="attach-btn" title="Attach file">📎</label>
+        <input type="file" id="file-input" hidden />
+        <input type="text" id="message-input" placeholder="Type a message..." />
+        <button id="send-btn">Send</button>
+      </footer>
+    </main>
+
+    <!-- ===== Room Info ===== -->
+    <aside class="room-info">
+      <h3>Room Info</h3>
+      <div id="room-members"></div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
